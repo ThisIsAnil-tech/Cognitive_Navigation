@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -263,3 +264,32 @@ def test_core_makes_no_network_calls(city, monkeypatch):
     _, gen = city
     nav = nav_for(gen)
     _drive(nav, gen, lambda rec: rec.routes[-1], 15)
+
+
+def test_pilot_analysis_on_minimal_export(tmp_path):
+    """experiments/analyze_pilot.py accepts the app's export format."""
+    import json
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    import analyze_pilot as ap
+
+    def ep(elevated, chosen, outcome):
+        return {"index": 0, "reason": "start", "cognitive": {"elevated": elevated, "stress": 0.8 if elevated else 0.0},
+                "latencyMs": 2, "candidates": [{"id": 0, "timeMin": 10, "distanceKm": 5}, {"id": 1, "timeMin": 12, "distanceKm": 4}],
+                "top": 1, "label": {"chosen": chosen, "outcome": outcome, "skipped": None},
+                "decision": {"recalibrated": False}}
+
+    trips = [{"tripId": f"t{i}", "startedAt": f"2026-01-0{i + 1}T08:00:00Z", "drivenKm": 5, "durationMin": 12,
+              "arrived": True, "counts": {"autoReroutes": 0, "manualReroutes": 0, "harshBrake": 0, "harshAccel": 0},
+              "episodes": [ep(i % 2 == 0, 1 if i < 3 else 0, "full_adherence" if i < 3 else "complete_abandonment")],
+              "survey": {"stress": 4 if i % 2 == 0 else 1, "followed": "yes" if i < 3 else "no", "explanationHelpful": 4}}
+             for i in range(6)]
+    f = tmp_path / "x.json"
+    f.write_text(json.dumps({"format": "cognav-pilot-export", "participantId": "P-1", "trips": trips}))
+    t, e = ap.load([f])
+    rep = ap.analyse(t, e, tmp_path / "out")
+    assert rep["trips"] == 6
+    assert rep["top1_match"]["top"]["rate"] == 0.5 and rep["top1_match"]["fastest"]["rate"] == 0.5
+    assert rep["stress_detection"]["self>=4"]["f1"] == 1.0
+    assert rep["label_agreement"]["exact"] == 1.0
+    assert (tmp_path / "out" / "fig_pilot.pdf").exists()

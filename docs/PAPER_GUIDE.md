@@ -95,7 +95,18 @@ P(r) = \frac{\exp(\tau S(r))}{\sum_{r'} \exp(\tau S(r'))}, \qquad
   the alternatives as unchosen. They contain no stress labels.
 * **Small field pilot.** Even 10–20 drivers over 2–4 weeks with an app prototype gives real
   acceptance and drift data, plus a questionnaire on the explanations. Get ethics approval
-  before collecting location data.
+  before collecting location data. The app is in `mobile/` and its protocol is in
+  `mobile/README.md`. Report, from `experiments/analyze_pilot.py`:
+  * **Top-1 match:** CogNav's first choice against the driven route, compared with the
+    fastest and shortest candidates (McNemar test), with 95% Wilson intervals.
+  * **Stress detector:** precision, recall and F1 against self-reported stress. This is
+    the first real validation of layer 204.
+  * **Labels:** agreement of the automatic adherence labels with self-report.
+  * **Learning:** adherence across trips.
+  * **Explanations:** helpfulness ratings.
+
+  Keep it honest: with ~10 drivers the intervals are wide, and travel times from
+  OpenRouteService are free-flow, with no live traffic.
 * **Sensitivity analysis.** Sweep the stress prevalence, detector thresholds, trust bonus
   and noise using the `Config` and `SimDriver` parameters.
 

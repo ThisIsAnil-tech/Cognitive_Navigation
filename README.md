@@ -132,6 +132,15 @@ additivity error is 3·10⁻¹⁶.
 > designed under those assumptions. They are *not* evidence of real-world benefit, which
 > needs field data or a user study.
 
+## Real-world pilot app (Android)
+
+`mobile/` contains **CogNav Pilot**, an Expo/React Native app that runs the same engine on
+the phone (TypeScript port, verified to give identical numbers to this package on 120
+replayed trips), routes with OpenRouteService, and records the implicit feedback,
+stress telemetry and post-trip survey needed for a field study. See
+[`mobile/README.md`](mobile/README.md) for the build steps (Windows, cloud APK build) and the
+pilot protocol, and `experiments/analyze_pilot.py` for the analysis of exported data.
+
 ## Repository layout
 
 ```
@@ -151,7 +160,9 @@ cognav/            core library (one module per patent block)
   federated.py     optional opt-in, clipped + noised federated priors
   baselines.py     baselines and ablations
   sim/             synthetic drivers, world and closed-loop runner
-experiments/       run_experiments.py, plots.py, demo_scenario.py, benchmark.py
+experiments/       run_experiments.py, plots.py, demo_scenario.py, benchmark.py,
+                   analyze_pilot.py (field data), export_parity_fixture.py
+mobile/            CogNav Pilot Android app (React Native / Expo)
 tests/             unit and claim tests
 docs/              ARCHITECTURE.md, PAPER_GUIDE.md
 results/           generated tables and figures
