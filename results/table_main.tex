@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Mean per-trip regret in true driver utility (lower is better) and top-1 acceptance (higher is better), 50 simulated drivers $\times$ 300 trips per scenario. $^\dagger$: difference to CogNav significant at $p<0.05$ (paired permutation test).}
+\label{tab:main}
+\small
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{2}{c}{Stationary} & \multicolumn{2}{c}{Abrupt drift} & \multicolumn{2}{c}{Gradual drift} & \multicolumn{2}{c}{High stress} & \multicolumn{2}{c}{Degraded tel.} \\
+Method & Regret & Acc. & Regret & Acc. & Regret & Acc. & Regret & Acc. & Regret & Acc. \\
+\midrule
+Oracle (upper bound) & 0.000$^\dagger$ & 0.724$^\dagger$ & 0.000$^\dagger$ & 0.735$^\dagger$ & 0.000$^\dagger$ & 0.729$^\dagger$ & 0.000$^\dagger$ & 0.750$^\dagger$ & 0.000$^\dagger$ & 0.737$^\dagger$ \\
+\midrule
+Fastest route & 0.230$^\dagger$ & 0.538$^\dagger$ & 0.254$^\dagger$ & 0.543$^\dagger$ & 0.225$^\dagger$ & 0.557$^\dagger$ & 0.276$^\dagger$ & 0.545$^\dagger$ & 0.254$^\dagger$ & 0.545$^\dagger$ \\
+Static attribute & 0.043 & 0.682 & 0.271$^\dagger$ & 0.576$^\dagger$ & 0.228$^\dagger$ & 0.591$^\dagger$ & 0.295$^\dagger$ & 0.578$^\dagger$ & 0.273$^\dagger$ & 0.576$^\dagger$ \\
+\midrule
+\textbf{CogNav (proposed)} & 0.039 & 0.686 & 0.062 & 0.685 & 0.054 & 0.682 & 0.065 & 0.696 & 0.060 & 0.686 \\
+w/o cognitive layer & 0.041 & 0.685 & 0.055$^\dagger$ & 0.690$^\dagger$ & 0.048$^\dagger$ & 0.684 & 0.063 & 0.696 & 0.056 & 0.688 \\
+w/o stress guard & 0.038 & 0.688 & 0.058$^\dagger$ & 0.688 & 0.049$^\dagger$ & 0.686$^\dagger$ & 0.059$^\dagger$ & 0.702$^\dagger$ & 0.061 & 0.686 \\
+strict stress guard & 0.047$^\dagger$ & 0.680$^\dagger$ & 0.073$^\dagger$ & 0.678$^\dagger$ & 0.063$^\dagger$ & 0.677$^\dagger$ & 0.089$^\dagger$ & 0.682$^\dagger$ & 0.064$^\dagger$ & 0.683$^\dagger$ \\
+w/o drift gating & 0.029$^\dagger$ & 0.692 & 0.085$^\dagger$ & 0.665$^\dagger$ & 0.071$^\dagger$ & 0.666$^\dagger$ & 0.091$^\dagger$ & 0.675$^\dagger$ & 0.083$^\dagger$ & 0.669$^\dagger$ \\
+w/o A,M terms & 0.040 & 0.685 & 0.063 & 0.684 & 0.053 & 0.683 & 0.065 & 0.696 & 0.062 & 0.683 \\
+\bottomrule
+\end{tabular}
+\end{table*}

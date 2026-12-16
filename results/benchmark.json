@@ -1,0 +1,66 @@
+{
+  "latency_ms": {
+    "candidate_generation_uncached": {
+      "mean": 7.4234370666583045,
+      "p50": 6.959467000115183,
+      "p95": 12.528346149838395
+    },
+    "cognitive_204": {
+      "mean": 0.034846612501155505,
+      "p50": 0.030048000098759076,
+      "p95": 0.058206100186453114
+    },
+    "fusion_confidence_205_206": {
+      "mean": 0.19830334350035628,
+      "p50": 0.17283750003116438,
+      "p95": 0.31147824986419437
+    },
+    "explanation_400": {
+      "mean": 0.07526587449842737,
+      "p50": 0.06684699997094867,
+      "p95": 0.11448755010405874
+    },
+    "feedback_300": {
+      "mean": 0.10843562149818808,
+      "p50": 0.08893849997093639,
+      "p95": 0.223419700012073
+    },
+    "total_cached": {
+      "mean": 0.30841583049993915,
+      "p50": 0.27656849999857513,
+      "p95": 0.47356274989169833
+    }
+  },
+  "storage": {
+    "encrypted_model_bytes": 28489,
+    "save_ms": 11.875824000071589,
+    "load_ms": 4.00274100002207,
+    "roundtrip_ok": true,
+    "tamper_detected": true,
+    "peak_python_alloc_kb_save_load": 222.3837890625,
+    "trainable_parameters": 7
+  },
+  "explanation_faithfulness": {
+    "max_additivity_error": 3.0531133177191805e-16,
+    "deletion_flip_rate_top_factor": 0.048,
+    "deletion_flip_rate_random_positive_factor": 0.014,
+    "n": 500
+  },
+  "federated_cold_start": {
+    "default_prior": {
+      "mean_regret_first_trips": 0.053686445256087977,
+      "ci95": 0.01505965334118015
+    },
+    "federated_prior": {
+      "mean_regret_first_trips": 0.05021868543321311,
+      "ci95": 0.013571119563198236
+    },
+    "federated_prior_logits": [
+      0.5166389901456137,
+      0.39155011960706004,
+      -0.009099198362046423,
+      -0.12601732436811747
+    ],
+    "note": "only clipped, noised logit deltas are shared; style deltas are not used for the prior"
+  }
+}

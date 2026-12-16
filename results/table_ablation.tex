@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Abrupt-drift scenario: regret in the 50 trips after the drift point, regret on stressed and calm trips, and fraction of trips triggering a recalibration.}
+\label{tab:ablation}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & Adapt. & Stressed & Calm & Updates \\
+\midrule
+Oracle (upper bound) & 0.005 & 0.000 & 0.000 & 0.00 \\
+Fastest route & 0.262 & 0.344 & 0.236 & 0.00 \\
+Static attribute & 0.476 & 0.369 & 0.254 & 0.00 \\
+CogNav (proposed) & 0.150 & 0.100 & 0.055 & 0.31 \\
+w/o cognitive layer & 0.116 & 0.101 & 0.046 & 0.30 \\
+w/o stress guard & 0.141 & 0.091 & 0.052 & 0.30 \\
+strict stress guard & 0.155 & 0.146 & 0.060 & 0.26 \\
+w/o drift gating & 0.226 & 0.096 & 0.083 & 1.00 \\
+w/o A,M terms & 0.143 & 0.106 & 0.055 & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{table}

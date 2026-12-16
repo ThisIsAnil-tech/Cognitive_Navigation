@@ -1,0 +1,45 @@
+
+=== Calm evening commute ===
+cognitive state: nominal (stress=0.00) []
+weights: static=0.40, temporal=0.33, environmental=0.27, cognitive=0.00
+  #1 route 1 [highway ]  14.0 min hwy=0.86 cplx=0.21  C=0.881 (S=0.833 A=0.99 M=1.00)
+  #2 route 0 [arterial]  11.3 min hwy=0.00 cplx=0.52  C=0.492 (S=0.702 A=0.00 M=0.00)
+  #3 route 3 [arterial]  11.3 min hwy=0.00 cplx=0.52  C=0.492 (S=0.702 A=0.00 M=0.00)
+justification: This route was prioritized due to your history of choosing highway routes and your preference for highway roads.
+
+=== Evening commute with 3 reroutes in 5 minutes ===
+cognitive state: ELEVATED (stress=1.00) ['3 reroutes in 5 min', 'deviation EWMA 0.65/min']
+weights: static=0.17, temporal=0.14, environmental=0.12, cognitive=0.57
+  #1 route 0 [arterial]  11.3 min hwy=0.00 cplx=0.52  C=0.686 (S=0.694 A=0.50 M=1.00)
+  #2 route 3 [arterial]  11.3 min hwy=0.00 cplx=0.52  C=0.585 (S=0.693 A=0.50 M=0.00)
+  #3 route 1 [highway ]  14.0 min hwy=0.86 cplx=0.21  C=0.562 (S=0.659 A=0.50 M=0.00)
+justification: Suggested an alternate route due to detected driving stress signals, also offering a shorter travel time (11 min); your usual highway preference remains unchanged.
+
+feedback: full_adherence; 305 validation: prediction matches behaviour
+highway preference before/after: 0.700 -> 0.700
+long-term layer ratios unchanged: True
+
+detailed (audit) view:
+Route 0 [arterial] 11.3 min, 6.7 km, confidence C=0.686 (S=0.694, A=0.500, M=1.000)
+Layer weights: static=0.17, temporal=0.14, environmental=0.12, cognitive=0.57
+Cognitive state: ELEVATED (stress=1.00; 3 reroutes in 5 min, deviation EWMA 0.65/min)
+Feature contributions vs best alternative route 1 [highway]:
+  less high-speed merging    (cognitive    ) +0.1378
+  model certainty            (confidence   ) +0.1000
+  fewer turns and intersections (cognitive    ) -0.0742
+  route style preference     (static       ) -0.0262
+  routine pattern            (temporal     ) -0.0255
+  time efficiency            (temporal     ) +0.0134
+  vehicle suitability        (static       ) -0.0005
+  speed preference           (static       ) -0.0004
+  weather/flood exposure     (environmental) +0.0000
+  night-time visibility      (environmental) +0.0000
+  historical acceptance      (behavioral   ) +0.0000
+
+glance view:
+less high-speed merging      ++++++++++++++++++++ +0.138
+model certainty              +++++++++++++++      +0.100
+fewer turns and intersection -----------          -0.074
+route style preference       ----                 -0.026
+routine pattern              ----                 -0.025
+time efficiency              ++                   +0.013
